@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOTEL DE LUNA - Nuestras Habitaciones</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Logo Hotel" class="logo">
+    <nav>
+      <ul>
+        <li><a href="#">INICIO</a></li>
+        <li><a href="#">HABITACIONES</a></li>
+        <li><a href="#reservas">RESERVAS</a></li>
+        <li><a href="#">CONTACTO</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="habitaciones">
+    <h2>NUESTRAS HABITACIONES</h2>
+    <div class="galeria">
+      <div class="card">
+        <img src="Habitación familiar.png" alt="Habitación familiar">
+        <p>Habitación familiar</p>
+      </div>
+      <div class="card">
+        <img src="HABITACIÓN DOBLE.png" alt="Habitación doble">
+        <p>Habitación doble</p>
+      </div>
+      <div class="card">
+        <img src="Habitación sencilla.png" alt="Habitación sencilla">
+        <p>Habitación sencilla</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de gestión de reservas -->
+  <section class="gestion-reservas" id="reservas">
+    <h2>GESTIÓN DE RESERVAS</h2>
+    <form id="formReserva" class="form-reserva">
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" required>
+
+      <label for="correo">Correo electrónico:</label>
+      <input type="email" id="correo" name="correo" placeholder="tucorreo@gmail.com" required>
+
+      <label for="habitacion">Tipo de habitación:</label>
+      <select id="habitacion" name="habitacion" required>
+        <option value="">Selecciona una opción</option>
+        <option value="Familiar">Familiar</option>
+        <option value="Doble">Doble</option>
+        <option value="Sencilla">Sencilla</option>
+      </select>
+
+      <label for="personas">Cantidad de personas:</label>
+      <input type="number" id="personas" name="personas" min="1" max="8" required>
+
+      <label for="fecha-entrada">Fecha de entrada:</label>
+      <input type="date" id="fecha-entrada" name="fecha-entrada" required>
+
+      <label for="fecha-salida">Fecha de salida:</label>
+      <input type="date" id="fecha-salida" name="fecha-salida" required>
+
+      <button type="submit" class="btn-reservar">Reservar</button>
+    </form>
+
+    <div class="tabla-reservas">
+      <h3>Reservas Registradas</h3>
+      <table id="tablaReservas">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Habitación</th>
+            <th>Personas</th>
+            <th>Entrada</th>
+            <th>Salida</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Aquí se agregarán las reservas automáticamente -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>CONTACTO</strong><br>
+    Celular: 3175125227 <br>
+    Correo: <a href="mailto:reservas@gmail.com">reservas@gmail.com</a><br>
+    Dirección: Cra 48 bis – 18 Las Palmas</p>
+  </footer>
+
+  <!-- 🔹 Script para mostrar reservas en la tabla -->
+  <script>
+    document.getElementById('formReserva').addEventListener('submit', function(e) {
+      e.preventDefault(); // Evita recargar la página
+
+      // Obtener valores del formulario
+      const nombre = document.getElementById('nombre').value;
+      const habitacion = document.getElementById('habitacion').value;
+      const personas = document.getElementById('personas').value;
+      const entrada = document.getElementById('fecha-entrada').value;
+      const salida = document.getElementById('fecha-salida').value;
+
+      // Crear nueva fila
+      const tabla = document.getElementById('tablaReservas').querySelector('tbody');
+      const fila = document.createElement('tr');
+
+      fila.innerHTML = `
+        <td>${nombre}</td>
+        <td>${habitacion}</td>
+        <td>${personas}</td>
+        <td>${entrada}</td>
+        <td>${salida}</td>
+      `;
+
+      // Agregar la nueva fila
+      tabla.appendChild(fila);
+
+      // Limpiar formulario
+      this.reset();
+
+      // Confirmación visual
+      alert('✅ Reserva registrada con éxito.');
+    });
+  </script>
+
+</body>
+</html>
